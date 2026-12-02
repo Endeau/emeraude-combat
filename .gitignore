@@ -2,5 +2,5 @@ lib/
 bin/
 obj/
 dist/
-tools/
+tools
 .env
