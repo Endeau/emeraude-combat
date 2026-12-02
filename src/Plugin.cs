@@ -1,4 +1,5 @@
-// Emeraude Combat — un chiffre de dégâts par type sur les créatures.
+// Emeraude Combat — un chiffre de dégâts par type sur les créatures, et une stamina sans pénalité de vitesse
+// (voir Stamina.cs).
 //
 // Le jeu additionne tous les types d'un coup et affiche un seul chiffre, coloré d'après la part la plus grosse
 // AVANT résistances (HitData.ApplyResistance, significantModifier). Une Porcupine améliorée (50 contondant,
@@ -25,9 +26,10 @@ namespace EmeraudeCombat
     {
         public const string Guid = "emeraude.combat";
         public const string Name = "Emeraude Combat";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         internal static ConfigEntry<bool> SplitDamageNumbers;
+        internal static ConfigEntry<bool> IgnoreMovementPenalty;
         internal static ManualLogSource Log;
 
         void Awake()
@@ -36,8 +38,11 @@ namespace EmeraudeCombat
             SplitDamageNumbers = Config.Bind("Display", "SplitDamageNumbers", true,
                 "Show one damage number per damage type on creatures, each with its own color " +
                 "(yellow: weak, white: normal, grey: resistant or immune), instead of one combined number.");
+            IgnoreMovementPenalty = Config.Bind("Stamina", "IgnoreMovementPenalty", true,
+                "The movement speed penalty of heavy armor, weapons and shields still slows you down, but no longer " +
+                "makes running, jumping and dodging cost more stamina. Speed bonuses still lower these costs.");
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value})");
+            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value}, stamina without movement penalty: {IgnoreMovementPenalty.Value})");
         }
     }
 

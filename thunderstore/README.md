@@ -14,10 +14,19 @@ Upgraded Porcupine on a skeleton: **75** in yellow (blunt 50 × 1.5) and **31.5*
 
 Hits with a single damage type look exactly as in the base game. Fire, poison and spirit damage over time keep their own numbers, as in the base game. Damage dealt to players is unchanged.
 
+## Stamina without the speed penalty
+
+In the base game, the movement speed penalty of your gear (−5% per bronze or iron chest and legs, −10% for a tower shield, −15% for a battleaxe or sledge…) also makes running, jumping and dodging cost more stamina: an iron scale mail and greaves with an iron sledge add 25% to these costs.
+
+With this mod, heavy gear still slows you down, but these actions cost the same stamina as without it. Speed bonuses (Fenris armor, enchantments) still lower the cost, as in the base game. Stamina regeneration is not changed (gear never slowed it down).
+
 ## Configuration
 
-`BepInEx/config/emeraude.combat.cfg`: `Display.SplitDamageNumbers` (`true` by default).
+`BepInEx/config/emeraude.combat.cfg`:
+
+- `Display.SplitDamageNumbers` (`true` by default);
+- `Stamina.IgnoreMovementPenalty` (`true` by default).
 
 ## Installation
 
-Install it on **every player's game**. The numbers are prepared by the player whose game handles the creature, then sent to everyone nearby. The server doesn't need it.
+Install it on **every player's game**. The numbers are prepared by the player whose game handles the creature, then sent to everyone nearby, and each player's stamina is computed by their own game. The server doesn't need it.
