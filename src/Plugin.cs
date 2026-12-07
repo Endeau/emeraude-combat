@@ -1,5 +1,5 @@
-// Emeraude Combat — un chiffre de dégâts par type sur les créatures, et une stamina sans pénalité de vitesse
-// (voir Stamina.cs).
+// Emeraude Combat — un chiffre de dégâts par type sur les créatures, une stamina sans pénalité de vitesse
+// (voir Stamina.cs) et un recul réduit en parade (voir Parry.cs).
 //
 // Le jeu additionne tous les types d'un coup et affiche un seul chiffre, coloré d'après la part la plus grosse
 // AVANT résistances (HitData.ApplyResistance, significantModifier). Une Porcupine améliorée (50 contondant,
@@ -26,10 +26,12 @@ namespace EmeraudeCombat
     {
         public const string Guid = "emeraude.combat";
         public const string Name = "Emeraude Combat";
-        public const string Version = "1.1.0";
+        public const string Version = "1.2.0";
 
         internal static ConfigEntry<bool> SplitDamageNumbers;
         internal static ConfigEntry<bool> IgnoreMovementPenalty;
+        internal static ConfigEntry<float> ParryPushback;
+        internal static ConfigEntry<float> PerfectParryPushback;
         internal static ManualLogSource Log;
 
         void Awake()
@@ -41,8 +43,14 @@ namespace EmeraudeCombat
             IgnoreMovementPenalty = Config.Bind("Stamina", "IgnoreMovementPenalty", true,
                 "The movement speed penalty of heavy armor, weapons and shields still slows you down, but no longer " +
                 "makes running, jumping and dodging cost more stamina. Speed bonuses still lower these costs.");
+            ParryPushback = Config.Bind("Parry", "Pushback", 30f,
+                new ConfigDescription("Percentage of the attack's push you still take when you block it (100 = like the game, 0 = none). " +
+                    "A broken guard (no stamina, staggered) always pushes like the game.", new AcceptableValueRange<float>(0f, 100f)));
+            PerfectParryPushback = Config.Bind("Parry", "PerfectPushback", 0f,
+                new ConfigDescription("Percentage of the attack's push you still take after a perfect parry (100 = like the game, 0 = none).",
+                    new AcceptableValueRange<float>(0f, 100f)));
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value}, stamina without movement penalty: {IgnoreMovementPenalty.Value})");
+            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value}, stamina without movement penalty: {IgnoreMovementPenalty.Value}, parry push: {ParryPushback.Value} %, perfect parry push: {PerfectParryPushback.Value} %)");
         }
     }
 

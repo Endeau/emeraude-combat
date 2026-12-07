@@ -5,8 +5,8 @@ schemaVersion = "0.0.1"
 # Nom de l'équipe Thunderstore qui publie le mod (à remplir, voir README.md)
 namespace = "Emeraude"
 name = "EmeraudeCombat"
-versionNumber = "1.1.0"
-description = "One damage number per damage type on creatures, each in its own color. Heavy gear still slows you down but no longer makes running, jumping and dodging cost more stamina."
+versionNumber = "1.2.0"
+description = "One damage number per damage type on creatures, each in its own color. Heavy gear still slows you down but no longer makes running, jumping and dodging cost more stamina. Parrying pushes you back a little, a perfect parry not at all."
 websiteUrl = ""
 containsNsfwContent = false
 
@@ -31,4 +31,3 @@ repository = "https://thunderstore.io"
 communities = ["valheim"]
 
 [publish.categories]
-valheim = ["client-side", "tweaks"]

@@ -1,8 +1,8 @@
 {
   "name": "EmeraudeCombat",
-  "version_number": "1.1.0",
+  "version_number": "1.2.0",
   "website_url": "",
-  "description": "One damage number per damage type on creatures, each in its own color. Heavy gear still slows you down but no longer makes running, jumping and dodging cost more stamina.",
+  "description": "One damage number per damage type on creatures, each in its own color. Heavy gear still slows you down but no longer makes running, jumping and dodging cost more stamina. Parrying pushes you back a little, a perfect parry not at all.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360"
   ]
