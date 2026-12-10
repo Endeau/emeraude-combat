@@ -20,12 +20,17 @@ In the base game, the movement speed penalty of your gear (−5% per bronze or i
 
 With this mod, heavy gear still slows you down, but these actions cost the same stamina as without it. Speed bonuses (Fenris armor, enchantments) still lower the cost, as in the base game. Stamina regeneration is not changed (gear never slowed it down).
 
+## Epic Loot unique items at their maximum
+
+With [Epic Loot](https://thunderstore.io/c/valheim/p/RandyKnapp/EpicLoot/), a unique item (a named legendary or a set piece) gets every effect at the top of its range instead of a random value: when it drops, is enchanted or identified, and in the choices offered when you augment one of its effects. Effects already on an item are not changed. Without Epic Loot, this part does nothing.
+
 ## Configuration
 
 `BepInEx/config/emeraude.combat.cfg`:
 
 - `Display.SplitDamageNumbers` (`true` by default);
-- `Stamina.IgnoreMovementPenalty` (`true` by default).
+- `Stamina.IgnoreMovementPenalty` (`true` by default);
+- `Epic Loot.UniqueMaxValues` (`true` by default).
 
 ## Installation
 

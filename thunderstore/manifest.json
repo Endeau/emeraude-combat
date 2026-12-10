@@ -1,8 +1,8 @@
 {
   "name": "EmeraudeCombat",
-  "version_number": "1.2.0",
+  "version_number": "1.3.0",
   "website_url": "",
-  "description": "One damage number per damage type on creatures, each in its own color. Heavy gear still slows you down but no longer makes running, jumping and dodging cost more stamina. Parrying pushes you back a little, a perfect parry not at all.",
+  "description": "Damage numbers per type, each in its own color. Heavy gear no longer raises stamina costs. Parrying pushes you back a little, a perfect parry not at all. Epic Loot unique items get every effect at its maximum.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360"
   ]

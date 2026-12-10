@@ -1,5 +1,5 @@
 // Emeraude Combat — un chiffre de dégâts par type sur les créatures, une stamina sans pénalité de vitesse
-// (voir Stamina.cs) et un recul réduit en parade (voir Parry.cs).
+// (voir Stamina.cs), un recul réduit en parade (voir Parry.cs) et les uniques Epic Loot au maximum (voir EpicLootUniques.cs).
 //
 // Le jeu additionne tous les types d'un coup et affiche un seul chiffre, coloré d'après la part la plus grosse
 // AVANT résistances (HitData.ApplyResistance, significantModifier). Une Porcupine améliorée (50 contondant,
@@ -22,16 +22,18 @@ using UnityEngine;
 namespace EmeraudeCombat
 {
     [BepInPlugin(Guid, Name, Version)]
+    [BepInDependency(EpicLootUniques.EpicLootGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "emeraude.combat";
         public const string Name = "Emeraude Combat";
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
 
         internal static ConfigEntry<bool> SplitDamageNumbers;
         internal static ConfigEntry<bool> IgnoreMovementPenalty;
         internal static ConfigEntry<float> ParryPushback;
         internal static ConfigEntry<float> PerfectParryPushback;
+        internal static ConfigEntry<bool> UniqueMaxValues;
         internal static ManualLogSource Log;
 
         void Awake()
@@ -49,8 +51,15 @@ namespace EmeraudeCombat
             PerfectParryPushback = Config.Bind("Parry", "PerfectPushback", 0f,
                 new ConfigDescription("Percentage of the attack's push you still take after a perfect parry (100 = like the game, 0 = none).",
                     new AcceptableValueRange<float>(0f, 100f)));
-            new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value}, stamina without movement penalty: {IgnoreMovementPenalty.Value}, parry push: {ParryPushback.Value} %, perfect parry push: {PerfectParryPushback.Value} %)");
+            UniqueMaxValues = Config.Bind("Epic Loot", "UniqueMaxValues", true,
+                "Epic Loot unique items (named legendaries and set pieces) get every effect at the top of its range, " +
+                "when dropped, enchanted, identified or offered as an augment choice. Each player needs the mod: items are rolled on the player's side.");
+            var harmony = new Harmony(Guid);
+            harmony.PatchAll(typeof(Plugin).Assembly);
+            bool epicLoot = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(EpicLootUniques.EpicLootGuid);
+            if (epicLoot)
+                EpicLootUniques.Patch(harmony);
+            Logger.LogInfo($"{Name} {Version} loaded (split damage numbers: {SplitDamageNumbers.Value}, stamina without movement penalty: {IgnoreMovementPenalty.Value}, parry push: {ParryPushback.Value} %, perfect parry push: {PerfectParryPushback.Value} %, Epic Loot uniques at max: {(epicLoot ? UniqueMaxValues.Value.ToString() : "Epic Loot absent")})");
         }
     }
 
